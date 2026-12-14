@@ -1,15 +1,26 @@
-# Hjson for Visual Studio Code
+# Hjson for VSCodium / Open VSX
 
-This package adds Hjson syntax support to Visual Studio Code.
+This package adds Hjson syntax highlighting to VSCodium, Eclipse Theia, Gitpod and any other editor that uses the [Open VSX Registry](https://open-vsx.org).
+
+It is a repackaging of [hjson/vscode-hjson](https://github.com/hjson/vscode-hjson) by Christian Zangl (laktak), published to Open VSX. The grammar is unchanged.
 
 For details on Hjson (`*.hjson`) see [hjson.github.io](https://hjson.github.io/).
 
-For details on Visual Studio Code see [code.visualstudio.com](https://code.visualstudio.com).
-
 ## Installation
 
-- Select View / Extensions in the menu
+- Open the Extensions view (`Ctrl+Shift+X`)
+- Search for **Hjson** (publisher `krakert`)
+- Click **Install**
 
-- search for Hjson by laktak
+Or install a `.vsix` manually: `codium --install-extension hjson-<version>.vsix`.
 
-- click on Install, then Enable
+## Building and publishing
+
+```sh
+npm install
+npm run package                     # creates hjson-<version>.vsix
+npx ovsx create-namespace krakert -p <token>   # first time only
+npx ovsx publish hjson-<version>.vsix -p <token>
+```
+
+Get a token at https://open-vsx.org/user-settings/tokens (requires signing the Eclipse publisher agreement).
